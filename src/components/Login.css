@@ -1,0 +1,581 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Inter, SF Pro Display, system-ui, sans-serif;
+}
+
+body {
+  overflow: hidden;
+}
+
+.login-page {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(circle at 15% 20%, #fff4cf 0%, transparent 35%),
+    radial-gradient(circle at 80% 15%, #ffe28a 0%, transparent 25%),
+    radial-gradient(circle at 90% 80%, #ffffff55 0%, transparent 35%),
+    linear-gradient(135deg, #0d1117, #111827, #1e293b, #0f172a);
+}
+
+/* วงแสงพื้นหลัง */
+
+.bg-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  animation: float 12s ease-in-out infinite;
+}
+
+.circle1 {
+  width: 340px;
+  height: 340px;
+  background: #ffd54f;
+  top: -120px;
+  left: -80px;
+  opacity: 0.45;
+}
+
+.circle2 {
+  width: 280px;
+  height: 280px;
+  background: white;
+  bottom: -120px;
+  right: -100px;
+  opacity: 0.18;
+  animation-delay: 2s;
+}
+
+.circle3 {
+  width: 220px;
+  height: 220px;
+  background: #fff3c2;
+  top: 55%;
+  left: 70%;
+  opacity: 0.18;
+  animation-delay: 5s;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-30px) translateX(25px) scale(1.08);
+  }
+
+  100% {
+    transform: translateY(0) translateX(0) scale(1);
+  }
+}
+
+/* คลื่นกระจก */
+
+.wave {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 45%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 215, 0, 0.18)
+  );
+  filter: blur(25px);
+  opacity: 0.35;
+  animation: spin 18s linear infinite;
+}
+
+.wave1 {
+  top: -260px;
+  right: -220px;
+}
+
+.wave2 {
+  bottom: -300px;
+  left: -220px;
+  animation-direction: reverse;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(180deg) scale(1.15);
+  }
+
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+/* ดาว */
+
+.stars span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 18px white;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+.stars span:nth-child(1) {
+  top: 18%;
+  left: 22%;
+}
+
+.stars span:nth-child(2) {
+  top: 28%;
+  right: 18%;
+  animation-delay: 0.5s;
+}
+
+.stars span:nth-child(3) {
+  bottom: 25%;
+  left: 18%;
+  animation-delay: 1s;
+}
+
+.stars span:nth-child(4) {
+  bottom: 18%;
+  right: 25%;
+  animation-delay: 1.5s;
+}
+
+.stars span:nth-child(5) {
+  top: 50%;
+  left: 12%;
+  animation-delay: 2s;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* กล่อง Login */
+
+.login-card {
+  position: relative;
+  width: 430px;
+  padding: 50px;
+
+  border-radius: 36px;
+
+  background: rgba(255, 255, 255, 0.1);
+
+  backdrop-filter: blur(35px);
+  -webkit-backdrop-filter: blur(35px);
+
+  border: 1px solid rgba(255, 255, 255, 0.22);
+
+  box-shadow:
+    0 40px 80px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+
+  overflow: hidden;
+
+  animation: popup 0.7s ease;
+  transition: transform 0.45s, box-shadow 0.45s;
+}
+
+.login-card:hover {
+  box-shadow:
+    0 50px 100px rgba(0, 0, 0, 0.45),
+    0 0 45px rgba(255, 215, 0, 0.12);
+}
+
+/* เงาสะท้อน */
+
+.glass-top {
+  position: absolute;
+  top: 0;
+  left: -50%;
+
+  width: 200%;
+  height: 130px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.login-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 36px;
+
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.18) 45%,
+    transparent 70%
+  );
+
+  transform: translateX(-120%);
+  animation: shine 5s infinite;
+  pointer-events: none;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  45% {
+    transform: translateX(120%);
+  }
+
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.login-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 36px;
+  padding: 1px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.5),
+    rgba(255, 215, 0, 0.6),
+    rgba(255, 255, 255, 0.15)
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+/* Logo */
+
+.logo {
+  width: 95px;
+  height: 95px;
+
+  margin: auto;
+  margin-bottom: 25px;
+
+  border-radius: 28px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 42px;
+
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), #ffe7a4);
+
+  box-shadow:
+    0 10px 35px rgba(255, 215, 0, 0.4),
+    inset 0 2px 3px rgba(255, 255, 255, 0.8);
+
+  animation: logoFloat 5s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Text */
+
+.login-card h1 {
+  font-size: 38px;
+  font-weight: 700;
+  text-align: center;
+  color: white;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.login-card p {
+  text-align: center;
+  line-height: 28px;
+  color: #ececec;
+  margin-bottom: 35px;
+  font-size: 15px;
+}
+
+/* Input */
+
+.input-box {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.input-box input {
+  width: 100%;
+  padding: 18px 60px 18px 55px;
+
+  border: none;
+  outline: none;
+
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.12);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  color: white;
+
+  font-size: 16px;
+
+  transition: 0.35s;
+}
+
+.input-box input:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.input-box input:focus {
+  border-color: #ffd54f;
+
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+}
+
+.input-box input::placeholder {
+  color: #d5d5d5;
+}
+
+.icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  font-size: 18px;
+  opacity: 0.85;
+
+  pointer-events: none;
+}
+
+.eye {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  font-size: 20px;
+
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Button */
+
+.login-card button {
+  width: 100%;
+  height: 58px;
+
+  border: none;
+  border-radius: 18px;
+
+  cursor: pointer;
+
+  margin-top: 8px;
+
+  color: #222;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  letter-spacing: 0.5px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 10px;
+
+  position: relative;
+  overflow: hidden;
+
+  background: linear-gradient(135deg, #fffef9, #ffe49a, #ffd54f);
+
+  box-shadow:
+    0 12px 35px rgba(255, 215, 0, 0.35),
+    inset 0 2px 3px rgba(255, 255, 255, 0.9);
+
+  transition: 0.35s;
+}
+
+.login-card button span {
+  transition: 0.35s;
+}
+
+.login-card button:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 20px 45px rgba(255, 215, 0, 0.45);
+}
+
+.login-card button:hover span {
+  transform: translateX(6px);
+}
+
+.login-card button:active {
+  transform: scale(0.98);
+}
+
+.login-card button::before {
+  content: "";
+  position: absolute;
+
+  top: 0;
+  left: -120%;
+
+  width: 60%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.7),
+    transparent
+  );
+
+  transform: skewX(-25deg);
+
+  transition: 0.8s;
+}
+
+.login-card button:hover::before {
+  left: 160%;
+}
+
+/* Divider */
+
+.divider {
+  margin: 30px 0 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  gap: 12px;
+
+  color: #ececec;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+
+  height: 1px;
+  flex: 1;
+
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.divider span {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.login-card small {
+  display: block;
+
+  text-align: center;
+
+  margin-top: 12px;
+
+  color: #ddd;
+
+  font-size: 13px;
+
+  opacity: 0.8;
+}
+
+/* Animation */
+
+@keyframes popup {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) scale(0.85);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .login-card {
+    width: 92%;
+    padding: 35px;
+    border-radius: 28px;
+  }
+
+  .login-card h1 {
+    font-size: 30px;
+  }
+
+  .logo {
+    width: 80px;
+    height: 80px;
+    font-size: 36px;
+  }
+
+  .login-card button {
+    height: 54px;
+  }
+
+  .wave {
+    width: 420px;
+    height: 420px;
+  }
+}
